@@ -1,0 +1,40 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores user-specific settings and profile information.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The unique user ID from Firebase Auth." },
+        "email": { "type": "string", "format": "email", "description": "The user's email address." },
+        "displayName": { "type": "string", "description": "The user's display name." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the profile was created." }
+      },
+      "required": ["uid", "email"]
+    },
+    "DailyReading": {
+      "title": "Daily Reading",
+      "description": "Stores daily environmental sensor readings.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The user ID who owns this reading." },
+        "timestamp": { "type": "string", "format": "date-time", "description": "When the reading was taken." },
+        "temperature": { "type": "number", "description": "Temperature in Celsius." },
+        "humidity": { "type": "number", "description": "Humidity percentage." },
+        "distance": { "type": "number", "description": "Distance in centimeters." },
+        "precautions": { "type": "string", "description": "AI-generated precautions for this reading." }
+      },
+      "required": ["uid", "timestamp", "temperature", "humidity", "distance"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile documents."
+    },
+    "/readings/{readingId}": {
+      "schema": "DailyReading",
+      "description": "Environmental readings for all users."
+    }
+  }
+}
